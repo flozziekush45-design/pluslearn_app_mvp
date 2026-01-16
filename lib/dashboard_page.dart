@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'reminders_page.dart';
+import 'enrolled_courses_page.dart';
 
 class DashboardPage extends StatelessWidget {
   const DashboardPage({super.key, required this.studentName});
@@ -23,7 +25,7 @@ class DashboardPage extends StatelessWidget {
                 backgroundColor: Colors.white,
                 child: Icon(Icons.person, size: 40, color: Colors.deepPurple),
               ),
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                 color: Colors.deepPurple,
               ),
             ),
@@ -32,7 +34,12 @@ class DashboardPage extends StatelessWidget {
               title: const Text('Enrolled Courses'),
               onTap: () {
                 Navigator.pop(context);
-                // TODO: Navigate to Enrolled Courses page
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const EnrolledCoursesPage(),
+                  ),
+                );
               },
             ),
             ListTile(
@@ -69,10 +76,15 @@ class DashboardPage extends StatelessWidget {
             ),
             ListTile(
               leading: const Icon(Icons.notifications),
-              title: const Text('Reminders'),
+              title: const Text('My Reminders'),
               onTap: () {
                 Navigator.pop(context);
-                // TODO: Navigate to Reminders page
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const RemindersPage(),
+                  ),
+                );
               },
             ),
           ],
@@ -83,7 +95,6 @@ class DashboardPage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Greeting
             Text(
               'Hi $studentName!',
               style: const TextStyle(
@@ -93,13 +104,9 @@ class DashboardPage extends StatelessWidget {
             ),
             const SizedBox(height: 16),
 
-            // Assignments Section
             const Text(
               'Assignments',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w600,
-              ),
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 8),
             SizedBox(
@@ -116,13 +123,9 @@ class DashboardPage extends StatelessWidget {
 
             const SizedBox(height: 24),
 
-            // Upcoming Classes Section
             const Text(
               'Upcoming Classes',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w600,
-              ),
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 8),
             SizedBox(
@@ -139,13 +142,9 @@ class DashboardPage extends StatelessWidget {
 
             const SizedBox(height: 24),
 
-            // Announcements Section
             const Text(
               'Announcements',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w600,
-              ),
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 8),
             Expanded(
@@ -173,7 +172,6 @@ class DashboardPage extends StatelessWidget {
   }
 }
 
-// Summary card for Assignments / Upcoming Classes
 class SummaryCard extends StatelessWidget {
   const SummaryCard({super.key, required this.title, required this.subtitle});
 
@@ -203,9 +201,12 @@ class SummaryCard extends StatelessWidget {
   }
 }
 
-// Announcement Tile
 class AnnouncementTile extends StatelessWidget {
-  const AnnouncementTile({super.key, required this.title, required this.description});
+  const AnnouncementTile({
+    super.key,
+    required this.title,
+    required this.description,
+  });
 
   final String title;
   final String description;
@@ -218,9 +219,6 @@ class AnnouncementTile extends StatelessWidget {
         title: Text(title),
         subtitle: Text(description),
         trailing: const Icon(Icons.arrow_forward_ios),
-        onTap: () {
-          // TODO: Navigate to detailed announcement page
-        },
       ),
     );
   }
