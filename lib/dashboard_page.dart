@@ -1,11 +1,34 @@
 import 'package:flutter/material.dart';
-import 'reminders_page.dart';
+import 'assignments_page.dart';
 import 'enrolled_courses_page.dart';
+import 'reminders_page.dart';
+import 'upcoming_classes_page.dart';
+import 'announcements_page.dart';
+import 'timetable_page.dart';
+import 'receipts_page.dart';
 
 class DashboardPage extends StatelessWidget {
   const DashboardPage({super.key, required this.studentName});
 
   final String studentName;
+
+  final List<Map<String, String>> assignments = const [
+    {'title': 'Math Assignment', 'subtitle': 'Due Jan 20'},
+    {'title': 'Physics Lab', 'subtitle': 'Due Jan 22'},
+    {'title': 'Chemistry Quiz', 'subtitle': 'Due Jan 25'},
+  ];
+
+  final List<Map<String, String>> upcomingClasses = const [
+    {'title': 'Mathematics 101', 'subtitle': 'Today 10:00 AM'},
+    {'title': 'Physics 102', 'subtitle': 'Today 1:00 PM'},
+    {'title': 'Chemistry 103', 'subtitle': 'Tomorrow 9:00 AM'},
+  ];
+
+  final List<Map<String, String>> announcements = const [
+    {'title': 'School Closed', 'subtitle': 'Jan 25 due to public holiday'},
+    {'title': 'New Library Timings', 'subtitle': '8 AM to 6 PM'},
+    {'title': 'Exam Schedule', 'subtitle': 'Exams start Feb 10'},
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -25,201 +48,139 @@ class DashboardPage extends StatelessWidget {
                 backgroundColor: Colors.white,
                 child: Icon(Icons.person, size: 40, color: Colors.deepPurple),
               ),
-              decoration: const BoxDecoration(
-                color: Colors.deepPurple,
-              ),
+              decoration: const BoxDecoration(color: Colors.deepPurple),
             ),
-            ListTile(
-              leading: const Icon(Icons.book),
-              title: const Text('Enrolled Courses'),
-              onTap: () {
-                Navigator.pop(context);
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const EnrolledCoursesPage(),
-                  ),
-                );
-              },
+
+            _drawerItem(
+              context,
+              icon: Icons.book,
+              label: 'Enrolled Courses',
+              page: const EnrolledCoursesPage(),
             ),
-            ListTile(
-              leading: const Icon(Icons.assignment),
-              title: const Text('Assignments'),
-              onTap: () {
-                Navigator.pop(context);
-                // TODO: Navigate to Assignments page
-              },
+
+            _drawerItem(
+              context,
+              icon: Icons.assignment,
+              label: 'Assignments',
+              page: const AssignmentsPage(),
             ),
-            ListTile(
-              leading: const Icon(Icons.schedule),
-              title: const Text('Timetable'),
-              onTap: () {
-                Navigator.pop(context);
-                // TODO: Navigate to Timetable page
-              },
+
+            _drawerItem(
+              context,
+              icon: Icons.schedule,
+              label: 'Timetable',
+              page: const TimetablePage(),
             ),
-            ListTile(
-              leading: const Icon(Icons.announcement),
-              title: const Text('Announcements'),
-              onTap: () {
-                Navigator.pop(context);
-                // TODO: Navigate to Announcements page
-              },
+
+            _drawerItem(
+              context,
+              icon: Icons.announcement,
+              label: 'Announcements',
+              page: const AnnouncementsPage(),
             ),
-            ListTile(
-              leading: const Icon(Icons.receipt),
-              title: const Text('Receipts'),
-              onTap: () {
-                Navigator.pop(context);
-                // TODO: Navigate to Receipts page
-              },
+
+            _drawerItem(
+              context,
+              icon: Icons.receipt,
+              label: 'Receipts',
+              page: const ReceiptsPage(),
             ),
-            ListTile(
-              leading: const Icon(Icons.notifications),
-              title: const Text('My Reminders'),
-              onTap: () {
-                Navigator.pop(context);
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const RemindersPage(),
-                  ),
-                );
-              },
+
+            _drawerItem(
+              context,
+              icon: Icons.notifications,
+              label: 'My Reminders',
+              page: const RemindersPage(),
             ),
           ],
         ),
       ),
       body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        padding: const EdgeInsets.all(16),
+        child: ListView(
           children: [
             Text(
               'Hi $studentName!',
-              style: const TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-              ),
+              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 16),
-
-            const Text(
-              'Assignments',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-            ),
-            const SizedBox(height: 8),
-            SizedBox(
-              height: 100,
-              child: ListView(
-                scrollDirection: Axis.horizontal,
-                children: const [
-                  SummaryCard(title: 'Math Assignment', subtitle: 'Due Jan 20'),
-                  SummaryCard(title: 'Physics Lab', subtitle: 'Due Jan 22'),
-                  SummaryCard(title: 'Chemistry Quiz', subtitle: 'Due Jan 25'),
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 24),
-
-            const Text(
-              'Upcoming Classes',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-            ),
-            const SizedBox(height: 8),
-            SizedBox(
-              height: 100,
-              child: ListView(
-                scrollDirection: Axis.horizontal,
-                children: const [
-                  SummaryCard(title: 'Mathematics 101', subtitle: 'Today 10:00 AM'),
-                  SummaryCard(title: 'Physics 102', subtitle: 'Today 1:00 PM'),
-                  SummaryCard(title: 'Chemistry 103', subtitle: 'Tomorrow 9:00 AM'),
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 24),
-
-            const Text(
-              'Announcements',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-            ),
-            const SizedBox(height: 8),
-            Expanded(
-              child: ListView(
-                children: const [
-                  AnnouncementTile(
-                    title: 'School Closed',
-                    description: 'The school will be closed on Jan 25 due to public holiday.',
-                  ),
-                  AnnouncementTile(
-                    title: 'New Library Timings',
-                    description: 'Library opens from 8 AM to 6 PM.',
-                  ),
-                  AnnouncementTile(
-                    title: 'Exam Schedule',
-                    description: 'End-of-semester exams start Feb 10.',
-                  ),
-                ],
-              ),
-            ),
+            SectionCard(title: 'Assignments', items: assignments),
+            const SizedBox(height: 16),
+            SectionCard(title: 'Upcoming Classes', items: upcomingClasses),
+            const SizedBox(height: 16),
+            SectionCard(title: 'Announcements', items: announcements),
           ],
         ),
       ),
     );
   }
-}
 
-class SummaryCard extends StatelessWidget {
-  const SummaryCard({super.key, required this.title, required this.subtitle});
-
-  final String title;
-  final String subtitle;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 200,
-      margin: const EdgeInsets.only(right: 12),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: Colors.deepPurple[100],
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
-          const SizedBox(height: 8),
-          Text(subtitle),
-        ],
-      ),
+  Widget _drawerItem(
+    BuildContext context, {
+    required IconData icon,
+    required String label,
+    required Widget page,
+  }) {
+    return ListTile(
+      leading: Icon(icon),
+      title: Text(label),
+      onTap: () {
+        Navigator.pop(context);
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => page),
+        );
+      },
     );
   }
 }
 
-class AnnouncementTile extends StatelessWidget {
-  const AnnouncementTile({
-    super.key,
-    required this.title,
-    required this.description,
-  });
+class SectionCard extends StatelessWidget {
+  const SectionCard({super.key, required this.title, required this.items});
 
   final String title;
-  final String description;
+  final List<Map<String, String>> items;
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-      child: ListTile(
-        title: Text(title),
-        subtitle: Text(description),
-        trailing: const Icon(Icons.arrow_forward_ios),
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          title,
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+        ),
+        const SizedBox(height: 8),
+        SizedBox(
+          height: 100,
+          child: ListView(
+            scrollDirection: Axis.horizontal,
+            children: items.map((item) {
+              return Container(
+                width: 200,
+                margin: const EdgeInsets.only(right: 12),
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: Colors.deepPurple[100],
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      item['title']!,
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(item['subtitle']!),
+                  ],
+                ),
+              );
+            }).toList(),
+          ),
+        ),
+      ],
     );
   }
 }
