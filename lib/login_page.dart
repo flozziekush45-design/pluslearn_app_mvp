@@ -14,6 +14,8 @@ class _LoginPageState extends State<LoginPage> {
   final TextEditingController admissionController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
 
+  bool isLoading = false;
+
   @override
   void dispose() {
     admissionController.dispose();
@@ -21,13 +23,21 @@ class _LoginPageState extends State<LoginPage> {
     super.dispose();
   }
 
-  void _login() {
-    // For now, we just navigate to the Dashboard
-    // You can replace 'Daniel Kone' with dynamic value later
-    Navigator.push(
+  Future<void> _login() async {
+    setState(() {
+      isLoading = true;
+    });
+
+    await Future.delayed(const Duration(milliseconds: 800));
+
+    if (!mounted) return;
+
+    Navigator.pushReplacement(
       context,
       MaterialPageRoute(
-        builder: (context) => const DashboardPage(studentName: 'Daniel Kone'),
+        builder: (context) => const DashboardPage(
+          studentName: 'Student',
+        ),
       ),
     );
   }
@@ -60,12 +70,15 @@ class _LoginPageState extends State<LoginPage> {
               ),
               obscureText: true,
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 20),
+
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
-                onPressed: _login,
-                child: const Text('Login'),
+                onPressed: isLoading ? null : _login,
+                child: isLoading
+                    ? const CircularProgressIndicator(color: Colors.white)
+                    : const Text('Login'),
               ),
             ),
           ],

@@ -1,0 +1,1 @@
+{"firestore":{"database":"(default)","location":"nam5","rules":"firestore.rules","indexes":"firestore.indexes.json"},"flutter":{"platforms":{"dart":{"lib/firebase_options.dart":{"projectId":"pluslearn-1c262","configurations":{"web":"1:226496227438:web:d8ee4b82ad4b9360ad5e7f"}}}}}}

@@ -20,7 +20,7 @@ class _SelectSchoolPageState extends State<SelectSchoolPage> {
     'Daystar University',
   ];
 
-  List<String> filteredSchools = [];
+  late List<String> filteredSchools;
 
   @override
   void initState() {
@@ -31,7 +31,9 @@ class _SelectSchoolPageState extends State<SelectSchoolPage> {
   void _filterSchools(String query) {
     setState(() {
       filteredSchools = allSchools
-          .where((school) => school.toLowerCase().contains(query.toLowerCase()))
+          .where(
+            (school) => school.toLowerCase().contains(query.toLowerCase()),
+          )
           .toList();
     });
   }
@@ -60,15 +62,17 @@ class _SelectSchoolPageState extends State<SelectSchoolPage> {
             child: ListView.builder(
               itemCount: filteredSchools.length,
               itemBuilder: (context, index) {
+                final schoolName = filteredSchools[index];
+
                 return ListTile(
-                  title: Text(filteredSchools[index]),
+                  title: Text(schoolName),
                   trailing: const Icon(Icons.arrow_forward_ios),
                   onTap: () {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => LoginPage(
-                          schoolName: filteredSchools[index],
+                        builder: (_) => LoginPage(
+                          schoolName: schoolName, // ✅ exact Firestore doc ID
                         ),
                       ),
                     );
